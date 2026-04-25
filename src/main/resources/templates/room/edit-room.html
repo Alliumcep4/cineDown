@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Sala</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="~{layout :: layout(~{::content})}">
+
+    <div th:fragment="content">
+
+    <h1>Editar sala</h1>
+
+    <form th:action="@{/room/edit}" th:object="${room}" method="post">
+        
+        <input type="hidden" th:field="*{id}" />
+
+        <div>
+            <label>Nom de la sala:</label>
+            <input type="text" th:field="*{name}" />
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:red"></div>
+        </div><br>
+
+        <div>
+            <label>Capacitat:</label>
+            <input type="number" th:field="*{capacity}" />
+            <div th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}" style="color:red"></div>
+        </div><br>
+
+        <button type="submit">Actualitzar Canvis</button>
+        
+        <a th:if="${room.cinema != null}" 
+           th:href="@{/cinema/{id}(id=${room.cinema.id})}" 
+           class="action-link" style="margin-left: 10px;">Tornar al Cine</a>
+    </form>
+    </div>
+    </div>
+    
+</body>
+</html>

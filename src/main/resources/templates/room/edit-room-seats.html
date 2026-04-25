@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Editar seients</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+
+<h1>Editar seient</h1>
+
+<form th:action="@{/seats/delete/{id}(id=${seat.id})}" method="post" class="inline-form">
+    <button type="submit">Esborrar Seient</button>
+</form>
+
+<form th:action="@{/seats/edit}" th:object="${seat}" method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <input type="hidden" th:field="*{room.id}" />
+
+    <div>
+        <label>Fila:</label>
+        <input type="text" th:field="*{seatRow}" />
+        <div th:if="${#fields.hasErrors('seatRow')}" th:errors="*{seatRow}" style="color:red"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Número:</label>
+        <input type="number" th:field="*{number}" />
+        <div th:if="${#fields.hasErrors('number')}" th:errors="*{number}" style="color:red"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label>X:</label>
+        <input type="number" th:field="*{x}" />
+        <div th:if="${#fields.hasErrors('x')}" th:errors="*{x}" style="color:red"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Y:</label>
+        <input type="number" th:field="*{y}" />
+        <div th:if="${#fields.hasErrors('y')}" th:errors="*{y}" style="color:red"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Estat:</label>
+        <input type="checkbox" th:field="*{state}" />
+    </div>
+
+    <br>
+
+    <div>
+        <label>Tipus:</label>
+
+        <select th:field="*{type}">
+            <option value="STANDARD">Estàndard</option>
+            <option value="PREMIUM">Premium</option>
+            <option value="ADAPTED">Adaptat</option>
+        </select>
+
+        <div th:if="${#fields.hasErrors('type')}" th:errors="*{type}" style="color:red"></div>
+    </div>
+
+    <br>
+
+    <button type="submit">Actualitzar</button>
+
+</form>
+
+</div>
+</div>
+
+</body>
+</html>

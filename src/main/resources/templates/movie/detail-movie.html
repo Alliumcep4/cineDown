@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle Película</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<body>
+
+<div th:replace="~{layout :: layout(~{::content})}">
+
+    <div th:fragment="content">
+
+<h1>Detall de pel·lícules</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Títol</th>
+            <th>Duració</th>
+            <th>Génere</th>
+            <th>Descripció</th>
+            <th>Data</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td th:text="${movie.title}"></td>
+            <td th:text="${movie.duration}"></td>
+            <td th:text="${movie.genre}"></td>
+            <td th:text="${movie.description}"></td>
+            <td th:text="${movie.date}"></td>
+        </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/movie/{id}/screening(id=${movie.id})}" class="action-link">Veure projeccions</a>
+<a th:href="@{/movie}" class="action-link">Tornar a la llista</a>
+
+</div>
+</div>
+</body>
+</html>

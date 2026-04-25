@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Pel·lícula</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="~{layout :: layout(~{::content})}">
+
+    <div th:fragment="content">
+
+    <h1>Editar Pel·lícula</h1>
+
+    <form th:action="@{/movie/edit}" th:object="${movie}" method="post">
+        
+        <input type="hidden" th:field="*{id}" />
+        
+        <div>
+            <label>Títol:</label>
+            <input type="text" th:field="*{title}" />
+            <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color:red"></div>
+        </div><br>
+
+        <div>
+            <label>Durada:</label>
+            <input type="number" th:field="*{duration}" />
+            <div th:if="${#fields.hasErrors('duration')}" th:errors="*{duration}" style="color:red"></div>
+        </div><br>
+
+        <div>
+            <label>Gènere:</label>
+            <input type="text" th:field="*{genre}" />
+            <div th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}" style="color:red"></div>
+        </div><br>
+
+        <div>
+            <label>Descripció:</label>
+            <textarea th:field="*{description}"></textarea>
+            <div th:if="${#fields.hasErrors('description')}" th:errors="*{description}" style="color:red"></div>
+        </div><br>
+
+        <div>
+            <label>Data:</label>
+            <input type="date" th:field="*{date}" />
+            <div th:if="${#fields.hasErrors('date')}" th:errors="*{date}" style="color:red"></div>
+        </div><br>
+
+        <div>
+            <label>Nom de l'arxiu de la imatge:</label>
+            <input type="text" th:field="*{imageUrl}" placeholder="Ex: howls.jpg" />
+            <div th:if="${#fields.hasErrors('imageUrl')}" th:errors="*{imageUrl}" style="color:red"></div>
+        </div><br>
+
+        <button type="submit" class="action-link">Guardar Canvis</button>
+        <a th:href="@{/movie}" class="action-link" style="margin-left: 10px;">Cancel·lar</a>
+    </form>
+    </div>
+    </div>
+    
+</body>
+</html>

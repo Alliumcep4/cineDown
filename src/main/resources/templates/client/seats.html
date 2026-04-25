@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <title>Selecció de Butaques</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        .seats-page { max-width: 900px; margin: 40px auto; padding: 0 24px; }
+
+        .seats-page h1 {
+            font-family: var(--font-display); color: var(--color-sepia);
+            font-size: 1.6rem; letter-spacing: 0.1em;
+            border-bottom: 1px solid var(--color-gold-dim); padding-bottom: 10px; margin-bottom: 6px;
+        }
+        .seats-page h2 {
+            font-family: var(--font-body); color: var(--color-muted);
+            font-size: 0.85rem; margin-bottom: 30px;
+        }
+
+        .screen-bar {
+            background: linear-gradient(to bottom, #d4c49a44, transparent);
+            border-top: 3px solid var(--color-sepia);
+            text-align: center; padding: 8px; margin-bottom: 30px;
+            font-family: var(--font-display); font-size: 0.7rem;
+            color: var(--color-muted); letter-spacing: 0.3em;
+        }
+
+        form.seats-form {
+            max-width: 100%;
+            background: transparent;
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .seat-row {
+            display: flex; align-items: center;
+            gap: 8px; margin-bottom: 10px;
+        }
+        .row-label {
+            font-family: var(--font-display); color: var(--color-muted);
+            font-size: 0.8rem; width: 28px; text-align: center; flex-shrink: 0;
+        }
+        .seats-in-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .seat-item { position: relative; }
+        .seat-item input[type="checkbox"] {
+            position: absolute; opacity: 0; width: 0; height: 0;
+        }
+        .seat-item label {
+            display: flex; align-items: center; justify-content: center;
+            width: 40px; height: 36px;
+            background: var(--color-surface-2);
+            border: 1px solid var(--color-gold-dim);
+            border-bottom: 3px solid #1a1208;
+            border-radius: 4px 4px 0 0;
+            font-family: var(--font-display); font-size: 0.7rem;
+            color: var(--color-text-soft); cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, transform 0.1s;
+            user-select: none;
+            margin-bottom: 0;
+        }
+        .seat-item label:hover {
+            background: var(--color-surface); border-color: var(--color-gold);
+            color: var(--color-gold); transform: translateY(-2px);
+        }
+        .seat-item input[type="checkbox"]:checked + label {
+            background: var(--color-accent);
+            border-color: #c0282e;
+            color: var(--color-sepia);
+            transform: translateY(-2px);
+        }
+
+        .seat-occupied label {
+            background: #3a3a3a;    
+            border-color: #555;
+            color: #666;
+            cursor: not-allowed;    
+            transform: none;
+        }
+        .seat-occupied label:hover {
+            background: #3a3a3a;
+            border-color: #555;
+            color: #666;
+            transform: none;
+        }
+
+        .confirm-btn {
+            display: block; margin: 32px auto 0;
+            padding: 12px 40px;
+            background: var(--color-accent); color: var(--color-sepia);
+            border: none; cursor: pointer;
+            font-family: var(--font-display); font-weight: bold;
+            letter-spacing: 0.1em; font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .confirm-btn:hover { background: #5a0e12; }
+
+        .back-link { display: block; text-align: center; margin-top: 20px; }
+
+        .seat-legend {
+            display: flex; gap: 20px; margin-bottom: 20px;
+            font-family: var(--font-display); font-size: 0.75rem;
+            color: var(--color-muted);
+        }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-box {
+            width: 20px; height: 18px;
+            border-radius: 3px 3px 0 0;
+        }
+        .legend-box.lliure { background: var(--color-surface-2); border: 1px solid var(--color-gold-dim); }
+        .legend-box.selec  { background: var(--color-accent); border: 1px solid #c0282e; }
+        .legend-box.ocupat { background: #3a3a3a; border: 1px solid #555; }
+
+        .error-msg {
+            background: #4a1010;
+            border: 1px solid #c0282e;
+            color: #f5c6cb;
+            padding: 12px 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{layout2 :: layout2(~{::content})}">
+    <div th:fragment="content" class="seats-page">
+        <h1 th:text="'Butaques per ' + ${screening.movie.title}">Seleccio de seients</h1>
+        <h2 th:text="'Sala: ' + ${screening.room.name} + '  |  ' + ${screening.screeningDateTime} + '  |  ' + ${screening.price} + ' EUR'">Info sessio</h2>
+
+     
+        <div class="error-msg"
+             th:if="${param.error != null and param.error[0] == 'occupied'}">
+            El seient ja no esta disponible, tria'n un altre.
+        </div>
+
+        <div class="screen-bar">P a n t a l l a     s e i e n t s </div>
+
+        <div class="seat-legend">
+            <div class="legend-item">
+                <div class="legend-box lliure"></div><span>Lliure</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box selec"></div><span>Seleccionat</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box ocupat"></div><span>Ocupat</span>
+            </div>
+        </div>
+
+        <form class="seats-form"
+              th:action="@{/client/screening/{id}/seats(id=${screening.id})}"
+              th:object="${selectedSeats}" method="post">
+
+            <div th:each="entry : ${seatsByRow}" class="seat-row">
+                <span class="row-label" th:text="${entry.key}">A</span>
+                <div class="seats-in-row">
+                    <div th:each="seat : ${entry.value}"
+                         th:class="${#lists.contains(seatsOcupats, seat.id)} ? 'seat-item seat-occupied' : 'seat-item'">
+                        <input type="checkbox"
+                               th:id="'seat-' + ${seat.id}"
+                               name="seats"
+                               th:value="${seat.id}"
+                               th:checked="${selectedSeats.seats != null and #lists.contains(selectedSeats.seats, seat.id)}"
+                               th:disabled="${#lists.contains(seatsOcupats, seat.id)}" />
+
+                        <label th:for="'seat-' + ${seat.id}"
+                               th:text="${seat.number}">1</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="confirm-btn">Afegir al Carret</button>
+        </form>
+
+        <div class="back-link">
+            <a th:href="@{/client/movie/{id}/screenings(id=${screening.movie.id})}" class="action-link">Tornar a les sessions</a>
+        </div>
+    </div>
+    </div>
+</body>
+</html>

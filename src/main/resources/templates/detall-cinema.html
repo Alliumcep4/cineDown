@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>JCS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="~{layout :: layout(~{::content})}">
+
+    <div th:fragment="content">
+
+<h1>Detall cinema</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Direcció</th>
+            <th>Ciutat</th>
+            <th>Codi postal</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td th:text="${cinema.name}"></td>
+            <td th:text="${cinema.address}"></td>
+            <td th:text="${cinema.city}"></td>
+            <td th:text="${cinema.postalCode}"></td>
+        </tr>
+    </tbody>
+</table>
+
+<h1>Sales</h1>
+
+<div class="rooms-grid">
+    <div class="room-card" th:each="sala : ${cinema.rooms}">
+        <div class="room-info">
+            <p class="label">Nom</p>
+            <span th:text="${sala.name}"></span>
+            <p class="label">Capacitat</p>
+            <span th:text="${sala.capacity}"></span>
+        </div>
+        <div class="room-actions">
+            <a th:href="@{/room/{id}(id=${sala.id})}" class="action-link">Veure detall</a>
+            <a th:href="@{/room/edit/{id}(id=${sala.id})}" class="btn-secondary">Editar</a>
+            <a th:href="@{/room/delete/{id}(id=${sala.id})}" class="btn-danger">Esborrar</a>
+            <a th:href="@{/seats/room/{id}(id=${sala.id})}" class="action-link">Seats</a>
+
+            
+        </div>
+    </div>
+</div>
+
+<div class="bottom-links">
+    <a th:href="@{/room/create/{cinemaId}(cinemaId=${cinema.id})}" class="action-link">Crear sala</a>
+</div>
+</div>
+</div>
+
+</body>
+</html>

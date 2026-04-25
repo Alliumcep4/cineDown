@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>index</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <h1>Introduir Nom d'Usuari</h1>
+    <form action="/session/setSessionData" method="get">
+        <label for="username">Nom d'usuari:</label>
+        <input type="text" id="username" name="username" required>
+        <button type="submit">Desar a la sessió</button>
+    </form>
+
+</body>
+
+</html>

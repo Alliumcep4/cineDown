@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Screening</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="~{layout :: layout(~{::content})}">
+
+    <div th:fragment="content">
+
+    <h1>Crear nova projecció: </h1>
+
+    <form th:action="@{/movie/{movieId}/screening/create(movieId=${screening.movie.id})}" th:object="${screening}" method="post">
+
+        <div>
+            <label>Data i hora:</label>
+            <input type="datetime-local" th:field="*{screeningDateTime}" />
+            <div th:if="${#fields.hasErrors('screeningDateTime')}" th:errors="*{screeningDateTime}" style="color:red"></div>
+        </div> <br>
+
+        <div>
+            <label>Preu:</label>
+            <input type="number" step="0.01" th:field="*{price}" />
+            <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color:red"></div>
+        </div><br>
+
+        <div>
+            <label>Sala:</label>
+            <select th:field="*{room.id}">
+    <option value="">Seleccionar sala</option>
+    <option th:each="room : ${rooms}" th:value="${room.id}" th:text="${room.name}"></option>
+    
+    </select>
+            <div th:if="${#fields.hasErrors('room')}" th:errors="*{room}" style="color:red"></div>
+        </div><br>
+
+        <button type="submit" class="action-link">Guardar</button>
+        <a th:href="@{/movie/{id}/screening(id=${screening.movie.id})}" class="action-link">Cancel·lar</a>
+    </form>
+    </div>
+    </div>
+
+</body>
+</html>

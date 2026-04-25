@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaDAW - Kinnoscopi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div th:fragment="layout(content)">
+
+        <header>
+            <h1>K I N N O S C O P I </h1>
+            <nav>
+                <a th:href="@{/admin}">Home</a>
+                <a th:href="@{/cinemes}">Cinemes</a>
+                <a th:href="@{/movie}">Pelicules</a>
+                <a th:href="@{/logout}">Sortir</a>
+            </nav>
+        </header>
+
+
+        <main th:replace="${content}">
+            <!-- aquí es col·locarà el contingut de cada pàgina -->
+        </main>
+
+        <footer>
+            <p>2026 Cinema DAW</p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

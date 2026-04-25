@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Carret - CinemaDaw</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div th:replace="~{layout2 :: layout2(~{::content})}">
+        <div th:fragment="content">
+
+            <h1>Carret</h1>
+
+            <div class="error-msg"
+                 th:if="${param.error != null and param.error[0] == 'occupied'}">
+                El seient ja no esta disponible, tria'n un altre. El teu carret s'ha buidat.
+            </div>
+
+            <div th:if="${#lists.isEmpty(cartItems)}">
+                <div class="movie-card">
+                    <p>El carret esta buit</p>
+                    <br>
+                    <a th:href="@{/client/cartelera}" class="action-link">Anar a la cartelera</a>
+                </div>
+            </div>
+
+            <div th:if="${not #lists.isEmpty(cartItems)}">
+
+                <div th:each="item : ${cartItems}" class="movie-card">
+                    <h3 th:text="${item.screening.movie.title}">Pel·licula</h3>
+                    <p th:text="'Data i hora: ' + ${item.screening.screeningDateTime}"></p>
+                    <p th:text="'Sala: ' + ${item.screening.room.name}"></p>
+                    <p th:text="'Preu per seient: ' + ${item.screening.price} + ' EUR'"></p>
+
+                    <p><strong>Seients seleccionats:</strong></p>
+                    <ul th:if="${not #lists.isEmpty(item.seats)}">
+                        <li th:each="seat : ${item.seats}"
+                            th:text="'Fila ' + ${seat.seatRow} + ' - Num ' + ${seat.number}">Seient</li>
+                    </ul>
+                    <p th:if="${#lists.isEmpty(item.seats)}">No hi ha seients seleccionats per aquesta sessio.</p>
+
+                    <div class="room-actions" style="margin-top: 15px;">
+
+                        <form th:action="@{/client/cart/remove}" method="post" class="inline-form">
+                            <input type="hidden" name="screeningId" th:value="${item.screening.id}" />
+                            <button type="submit" class="btn-danger">Eliminar sessio</button>
+                        </form>
+
+                        <form th:action="@{/client/cart/edit}" method="post" class="inline-form">
+                            <input type="hidden" name="screeningId" th:value="${item.screening.id}" />
+                            <button type="submit" class="btn-secondary">Editar seients</button>
+                        </form>
+
+                    </div>
+                </div>
+
+                <div style="text-align: right; margin: 20px 0; font-family: var(--font-display); font-size: 1.2rem; color: var(--color-sepia);">
+                    <strong>Total: </strong> <span th:text="${totalPrice} + ' EUR'"></span>
+                </div>
+
+                <div class="bottom-links">
+                    <a th:href="@{/client/cartelera}" class="action-link"> Afegir altre sessio</a>
+                    <a th:href="@{/cart/checkout}" class="action-link">Confirmar compra</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

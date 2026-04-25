@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sesiones</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div th:replace="~{layout2 :: layout2(~{::content})}">
+        <div th:fragment="content">
+
+            <h1 th:text="'Sesiones para ' + ${movie.title}">Sessions per la película</h1>
+
+            <div th:if="${not #lists.isEmpty(list)}">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data i Hora</th>
+                            <th>Sala</th>
+                            <th>Preu</th>
+                            <th>Accions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="screening : ${list}">
+                            <td th:text="${screening.screeningDateTime}"></td>
+                            <td th:text="${screening.room.name}"></td>
+                            <td th:text="${screening.price} + ' €'"></td>
+                            <td>
+                                <a th:href="@{/client/screening/{id}/seats(id=${screening.id})}" class="action-link">Escogir butaques</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div th:if="${#lists.isEmpty(list)}" class="movie-card">
+                <p>No hi ha sessions programades en aquest moment, torna en un altre moment...</p>
+            </div>
+
+            <br>
+            <a th:href="@{/client/cartelera}" class="action-link">Tornar a Cartelera</a>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

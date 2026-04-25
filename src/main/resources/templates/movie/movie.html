@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Películes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div th:replace="~{layout :: layout(~{::content})}">
+
+    <div th:fragment="content">
+
+
+<h1>Llista pel·lícules</h1>
+<a th:href="@{/movie/create}" class="action-link">Crear película</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Gènere</th>
+            <th>Descripció</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="movie : ${list}">
+            <td th:text="${movie.title}"></td>
+            <td th:text="${movie.genre}"></td>
+            <td th:text="${movie.description}"></td>
+            <td>
+                <a th:href="@{/movie/{id}(id=${movie.id})}" class="action-link">
+                    Veure detall
+                </a>
+                <a th:href="@{/movie/edit/{id}(id=${movie.id})}" class="btn-secondary">
+                    Editar
+                </a>
+                <a th:if="${movie.cinema != null}" 
+                   th:href="@{/cinema/{id}(id=${movie.cinema.id})}" class="action-link">
+                    Veure cine
+                </a>
+                <a th:href="@{/movie/delete/{id}(id=${movie.id})}" class="btn-danger">
+                    Esborrar
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+
+</body>
+</html>

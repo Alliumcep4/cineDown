@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Favorits</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div th:replace="~{layout2 :: layout2(~{::content})}">
+        <div th:fragment="content">
+
+            <h1 style="text-align: center;">Favorits</h1>
+
+            <div th:if="${not #lists.isEmpty(favorites)}" class="cartelera-grid">
+                <div th:each="fav : ${favorites}" class="movie-card">
+
+                    <img th:if="${fav.movie.imageUrl != null}" th:src="@{/img/} + ${fav.movie.imageUrl}" alt="Caràtula"
+                        style="width: 100%; height: 300px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--color-gold-dim); margin-bottom: 12px;">
+                    <div th:if="${fav.movie.imageUrl == null}"
+                        style="width: 100%; height: 300px; background: #111; display: flex; align-items: center; justify-content: center; color: var(--color-muted); border: 1px dashed var(--color-gold-dim); margin-bottom: 12px; border-radius: var(--radius);">
+                        Sense Pòster
+                    </div>
+
+                    <h3 th:text="${fav.movie.title}">Títol</h3>
+                    <p th:text="${fav.movie.genre}">Gènere</p>
+
+                    <div class="room-actions">
+                        <a th:href="@{/client/movie/{id}/screenings(id=${fav.movie.id})}" class="action-link">Veure
+                            sessions</a>
+
+                        <form th:action="@{/favorites/remove/{id}(id=${fav.movie.id})}" method="post"
+                            class="inline-form">
+                            <input type="hidden" name="redirectTo" value="favorites">
+                            <button type="submit" class="btn-favorite active" title="Eliminar de favorits">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                    fill="crimson" stroke="crimson" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(favorites)}" class="movie-card">
+                <p>No tens cap pel·lícula als favorits encara.</p>
+                <a th:href="@{/client/cartelera}" class="action-link"
+                    style="margin-top: 12px; display: inline-block;">Anar a la cartelera</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

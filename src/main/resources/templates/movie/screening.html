@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Screenings</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="~{layout :: layout(~{::content})}">
+
+    <div th:fragment="content">
+
+<h1>Projeccions per <span th:text="${movie.title}"></span></h1>
+<a th:href="@{/movie/{id}/screening/create(id=${movie.id})}" class="action-link">Crear projecció </a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Data i hora</th>
+            <th>Preu</th>
+            <th>Sala</th>
+            <th>Accions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="screening : ${list}">
+            <td th:text="${#temporals.format(screening.screeningDateTime, 'yyyy-MM-dd HH:mm')}"></td>
+            <td th:text="${screening.price}"></td>
+            <td th:text="${screening.room.name}"></td>
+            <td>
+                <a th:href="@{/movie/{movieId}/screening/edit/{id}(movieId=${movie.id}, id=${screening.id})}" class="btn-secondary">Editar</a>
+                <a th:href="@{/movie/{movieId}/screening/delete/{id}(movieId=${movie.id}, id=${screening.id})}" class="btn-danger">Eliminar</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/movie/{id}(id=${movie.id})}" class="action-link">Tornar a pel·lícules</a>
+
+</div>
+</div>
+
+</body>
+</html>

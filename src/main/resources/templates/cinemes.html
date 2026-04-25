@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cinemes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div th:replace="~{layout :: layout(~{::content})}">
+
+    <div th:fragment="content">
+
+<h1>Llista cinemes</h1>
+<a th:href="@{/cinema/create}" class="action-link">Crear cinema</a>
+
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Ciutat</th>
+            <th>Acció</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="cinema : ${llista}">
+            <td th:text="${cinema.name}"></td>
+            <td th:text="${cinema.city}"></td>
+            <td>
+                <a th:href="@{/cinema/{id}(id=${cinema.id})}" class="action-link">
+                    Veure detall
+                </a>
+                <a th:href="@{/cinema/edit/{id}(id=${cinema.id})}" class="btn-secondary">
+                    Editar
+                </a>
+                <a th:href="@{/cinema/delete/{id}(id=${cinema.id})}" class="btn-danger">
+                    Esborrar
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</body>
+</html>

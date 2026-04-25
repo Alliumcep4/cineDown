@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmació de Compra</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="~{layout3 :: layout3(~{::content})}">
+    <div th:fragment="content" class="container">
+    
+    <h1>Detall de la compra</h1>
+
+    <h2>Taula Order</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>datetime</th>
+                <th>price (Total)</th>
+                <th>id_user</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td th:text="${order.id}"></td>
+                <td th:text="${#temporals.format(order.dataHora, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${order.importe} + ' €'" style="font-weight: bold;"></td>
+                <td th:text="${order.username}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Taula Tickets</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>id_order</th>
+                <th>id_screening</th>
+                <th>id_seat</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="t : ${order.tickets}">
+                <td th:text="${t.id}"></td>
+                <td th:text="${t.order.id}"></td>
+                <td th:text="${t.screening.id}"></td>
+                <td th:text="${t.seat.id}"></td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="bottom-links">
+        <a th:href="@{/client/cartelera}">Tornar a la cartellera</a>
+    </div>
+    </div>
+</div>

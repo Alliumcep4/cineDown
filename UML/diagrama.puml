@@ -1,0 +1,77 @@
+Class Cinema {
+- city : String
+- id : Long
+- name : String
+- adress : String
+- postalCode : String
+}
+
+Cinema "1" --> "*" Room : contains
+
+Class Room {
+- id : Long
+- name : String
+- capacity : int
+- cinema : Cinema
+}
+
+Room "1" --> "*" Seat : has
+
+Class Seat {
+- id : Long
+- number : int
+- row : String
+- position : int
+- SeatType : String
+- State : Boolean
+}
+
+Room "1" --> "*" Seat : has
+
+Class Movie {
+- title : String
+- duration : int
+- genre : String
+- description : String
+- date : LocalDate
+}
+
+' Relació entre Movie i RoomMovie "0..*" -- "0..*" Room
+' Classe associativa 
+(Movie, Room) .. Screenings
+
+class Screening {
+-   date : LocalDate
+-   time : int 
+-   price : double
+room : Room 
+movie : Movie
+}
+
+Class Ticket {
+- id : Long
+- preu : double
+seat : Seat
+order : Order
+screening : Screening
+}
+
+Screening "1" --> "*" Ticket : contains
+Seat "1" --> "0..1" Ticket : assigned to
+Order "1" --> "*" Ticket : contains
+
+Class Order {
+- id : Long
+- importe : double
+- username : String
+- dataHora : LocalDateTime
+- estado : String
+tickets : List<Ticket>
+}
+
+Class User {
+- id : Long
+- username : String
+- password : String
+- role : Role
+}

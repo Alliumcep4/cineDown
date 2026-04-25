@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>CinemaDAW - Kinnoscopi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div th:fragment="layout3(content)">
+        <header>
+            <h1>K I N N O S C O P I</h1>
+            <nav>
+                <div th:if="${#authentication == null or #authentication.principal == 'anonymousUser'}"></div>
+
+                <!-- CLIENTE -->
+                <div sec:authorize="hasRole('ROLE_CLIENT')" style="display: inline;">
+                    <a th:href="@{/client/cartelera}">Cartelera</a>
+                    <a th:href="@{/client/cart}">Carrito</a>
+                    <a th:href="@{/logout}">Sortir</a>
+                </div>
+
+                <!-- ADMIN -->
+                <div sec:authorize="hasRole('ROLE_ADMIN')" style="display: inline;">
+                    <a th:href="@{/admin}">Home</a>
+                    <a th:href="@{/cinemes}">Cinemes</a>
+                    <a th:href="@{/movie}">Pelicules</a>
+                    <a th:href="@{/logout}">Sortir</a>
+                </div>
+            </nav>
+        </header>
+
+        <main th:replace="${content}"></main>
+
+        <footer><p>2026 Cinema DAW</p></footer>
+    </div>
+</body>
+</html>

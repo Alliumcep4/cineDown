@@ -1,0 +1,741 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+    --color-bg: #111008;
+    --color-surface: #1a1710;
+    --color-surface-2: #201d14;
+    --color-text: #e8e0cc;
+    --color-text-soft: #b8ad96;
+    --color-header: #1c1408;
+    --color-footer: #0e0c06;
+    --color-muted: #7a7260;
+    --color-accent: #8b1a22;
+    --color-accent-hover: #5a0e12;
+    --color-gold: #8f6e22;
+    --color-gold-dim: #8a6410;
+    --color-sepia: #d4c49a;
+    --font-display: 'Pixelify Sans', sans-serif;
+    --font-body: 'Courier Prime', monospace;
+    --radius: 3px;
+    --transition: 0.18s ease;
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    position: relative;
+}
+
+/* Grano de película */
+body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999;
+}
+
+/* ===== HEADER ===== */
+header {
+    background-color: var(--color-header);
+    padding: 0 48px;
+    height: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-gold-dim);
+    position: sticky; top: 0; z-index: 100;
+}
+
+header h1 {
+    font-family: var(--font-display);
+    color: var(--color-gold);
+    letter-spacing: 0.3em;
+    font-size: 1.2rem;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+header nav a {
+    color: var(--color-text-soft);
+    text-decoration: none;
+    padding: 7px 14px;
+    font-size: 0.78rem;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+
+header nav a:hover {
+    color: var(--color-gold);
+    border-color: var(--color-gold-dim);
+    background: rgba(143, 110, 34, 0.08);
+}
+
+/* ===== HERO SECTION ===== */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 40px;
+    background: linear-gradient(rgba(10,8,4,0.85), rgba(10,8,4,0.85)), url('/img/cinema_bg.jpg') center/cover no-repeat;
+    border-bottom: 2px solid var(--color-gold-dim);
+}
+
+.hero-text { text-align: center; margin-bottom: 30px; }
+.hero-text h2 { font-family: var(--font-display); font-size: 3rem; color: var(--color-gold); letter-spacing: 0.05em; }
+.hero-text p { color: var(--color-text-soft); font-style: italic; }
+
+.hero-layout-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 1400px;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.hero-spacer { flex: 1; }
+
+#class_img { flex: 0 0 auto; text-align: center; }
+#class_img img {
+    width: 500px; height: 350px; object-fit: cover;
+    border: 1px solid var(--color-gold-dim); border-top: 4px solid var(--color-gold);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+}
+
+.hero-login-aside {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.login-card {
+    background: var(--color-surface);
+    padding: 25px;
+    width: 280px;
+    border: 1px solid var(--color-gold-dim);
+    border-top: 3px solid var(--color-gold);
+    border-radius: var(--radius);
+}
+
+.login-card label {
+    display: block; text-align: center; color: var(--color-gold);
+    font-family: var(--font-display); margin-bottom: 15px; font-size: 0.9rem;
+}
+
+.login-card .input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.login-card input {
+    width: 100%; padding: 10px; 
+    background: var(--color-bg); border: 1px solid var(--color-gold-dim);
+    color: white; font-family: var(--font-body);
+    border-radius: var(--radius);
+    transition: border-color var(--transition);
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: var(--color-gold);
+}
+
+.login-card button {
+    width: 100%; padding: 12px; background: var(--color-accent);
+    color: var(--color-sepia); border: none; cursor: pointer;
+    font-family: var(--font-display); font-weight: bold; letter-spacing: 1px;
+    border-radius: var(--radius);
+    transition: background var(--transition);
+}
+
+.login-card button:hover { background: var(--color-accent-hover); }
+
+/* ===== NOTICIAS (landing) ===== */
+#news-title {
+    font-family: var(--font-display); color: var(--color-sepia);
+    margin-bottom: 20px; border-bottom: 1px solid var(--color-gold-dim); padding-bottom: 10px;
+}
+
+.news-container table {
+    width: 100%; border-collapse: collapse; background: var(--color-surface);
+    border: 1px solid var(--color-gold-dim);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: var(--color-footer); padding: 30px; text-align: center;
+    border-top: 2px solid var(--color-gold-dim); color: var(--color-muted);
+    font-family: var(--font-display); font-size: 0.8rem;
+}
+
+/* ===== PÁGINA INTERIOR ===== */
+main {
+    padding: 40px 48px;
+    min-height: calc(100vh - 64px - 80px);
+}
+
+/* Contenidor interior centrat (per a totes les pàgines) */
+main > div,
+main > h1,
+main > h2,
+main > table,
+main > form,
+main > a,
+main > p {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+main h1 {
+    font-family: var(--font-display);
+    color: var(--color-sepia);
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-gold-dim);
+}
+
+main h2 {
+    font-family: var(--font-display);
+    color: var(--color-gold);
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    margin: 24px 0 16px;
+}
+
+/* ===== TABLAS ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+    border: 1px solid var(--color-gold-dim);
+    margin-top: 16px;
+}
+
+thead th {
+    background: #2a1a06;
+    color: var(--color-gold);
+    font-family: var(--font-display);
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--color-gold-dim);
+}
+
+tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #2e2a1e;
+    color: var(--color-text-soft);
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+tbody tr:hover { background: var(--color-surface-2); }
+
+/* ===== LINKS BASE ===== */
+a {
+    color: var(--color-gold);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover { color: var(--color-sepia); }
+
+/* ===== BOTÓ / LINK D'ACCIÓ (classe principal) =====
+   Usada per: "Tornar", "Veure sessions", "Afegir al carret", etc.
+   Tot el que hauria de semblar un botó però és un <a>
+*/
+.action-link,
+main > a,
+.bottom-links a {
+    display: inline-block;
+    padding: 9px 20px;
+    margin-bottom: 8px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-gold-dim);
+    border-top: 2px solid var(--color-gold);
+    border-radius: var(--radius);
+    color: var(--color-gold);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.action-link:hover,
+main > a:hover,
+.bottom-links a:hover {
+    background: var(--color-accent);
+    color: var(--color-sepia);
+    border-color: var(--color-accent);
+    transform: translateY(-1px);
+}
+
+/* Variant: botó secundari (Editar, Eliminar sessió, etc.) */
+.btn-secondary {
+    display: inline-block;
+    padding: 7px 16px;
+    background: transparent;
+    border: 1px solid var(--color-gold-dim);
+    border-radius: var(--radius);
+    color: var(--color-text-soft);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn-secondary:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+    background: rgba(143, 110, 34, 0.08);
+}
+
+/* Variant: botó de perill (Eliminar en vermell) */
+.btn-danger {
+    display: inline-block;
+    padding: 7px 16px;
+    background: transparent;
+    border: 1px solid #5a1a1a;
+    border-radius: var(--radius);
+    color: #c06060;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+
+.btn-danger:hover {
+    background: var(--color-accent);
+    color: var(--color-sepia);
+    border-color: var(--color-accent);
+}
+
+/* Links inline dins de taula (Veure detall | Editar | Esborrar) */
+td a {
+    color: var(--color-text-soft);
+    font-size: 0.82rem;
+    padding: 3px 6px;
+    transition: color var(--transition);
+}
+
+td a:hover { color: var(--color-gold); }
+
+/* Si un link dins de td porta la classe .action-link, es veu com a botó */
+td a.action-link {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-gold-dim);
+    border-top: 2px solid var(--color-gold);
+    border-radius: var(--radius);
+    color: var(--color-gold);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+td a.action-link:hover {
+    background: var(--color-accent);
+    color: var(--color-sepia);
+    border-color: var(--color-accent);
+    transform: translateY(-1px);
+}
+
+/* ===== BOTONS DE FORMULARI ===== */
+/* Botó submit principal (DESAR, CONFIRMAR, etc.) */
+form button[type="submit"],
+button[type="submit"] {
+    padding: 11px 28px;
+    background: var(--color-accent);
+    color: var(--color-sepia);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    transition: background var(--transition), transform var(--transition);
+    margin-right: 12px;
+}
+
+form button[type="submit"]:hover,
+button[type="submit"]:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-1px);
+}
+
+/* Botó dins de formulari inline (carret: Eliminar, Editar) */
+form.inline-form button {
+    padding: 7px 16px;
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    cursor: pointer;
+    border: 1px solid var(--color-gold-dim);
+    background: transparent;
+    color: var(--color-text-soft);
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+form.inline-form button:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+    background: rgba(143, 110, 34, 0.08);
+}
+
+/* ===== FORMULARIS ===== */
+form {
+    max-width: 540px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-gold-dim);
+    border-top: 3px solid var(--color-gold);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-top: 8px;
+}
+
+form.inline-form {
+    display: inline-block;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    border-radius: 0;
+}
+
+form div { margin-bottom: 14px; }
+
+form label {
+    display: block;
+    color: var(--color-gold);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="date"],
+form input[type="password"],
+form input[type="email"],
+form select,
+form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-gold-dim);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    transition: border-color var(--transition);
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none;
+    border-color: var(--color-gold);
+}
+
+form textarea { min-height: 100px; resize: vertical; }
+
+form a { /* cancel·lar */
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    padding: 0;
+    border: none;
+    background: none;
+    margin: 0;
+}
+
+/* ===== TARJETES DE SALA ===== */
+.rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+/* Grid específic per a la cartelera (pòsters més amples, centrat) */
+.cartelera-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    margin: 24px auto;
+    max-width: 1100px;
+}
+
+
+.room-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-gold-dim);
+    border-top: 3px solid var(--color-gold);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.room-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+.room-info .label {
+    color: var(--color-muted); font-size: 0.75rem;
+    font-family: var(--font-display); letter-spacing: 0.05em; margin: 10px 0 2px;
+}
+
+.room-info span { color: var(--color-text); font-size: 0.95rem; }
+
+.room-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #2e2a1e;
+}
+
+/* Links d'acció dins de les targetes (ja hereten .action-link si s'aplica) */
+.room-actions a {
+    font-size: 0.78rem;
+    color: var(--color-text-soft);
+    padding: 5px 10px;
+    border: 1px solid #2e2a1e;
+    border-radius: var(--radius);
+    transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+
+.room-actions a:hover {
+    border-color: var(--color-gold-dim);
+    color: var(--color-gold);
+    background: rgba(143, 110, 34, 0.08);
+}
+
+/* ===== TARJETES DE PEL·LÍCULA ===== */
+.movie-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-gold-dim);
+    border-left: 3px solid var(--color-gold);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    transition: background var(--transition), transform var(--transition);
+}
+
+.movie-card:hover {
+    background: var(--color-surface-2);
+    transform: translateX(2px);
+}
+
+.movie-card h3 {
+    font-family: var(--font-display);
+    color: var(--color-gold);
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.movie-card p {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.movie-card ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+}
+
+.movie-card ul li {
+    background: #2a1a06;
+    color: var(--color-sepia);
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border: 1px solid var(--color-gold-dim);
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+}
+
+/* ===== BOTTOM-LINKS ===== */
+.bottom-links {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-gold-dim);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* ===== MISSATGES D'ÈXIT I ERROR ===== */
+.error-msg,
+form div[style*="color:red"] {
+    background: #4a1010;
+    border: 1px solid #c0282e;
+    color: #f5c6cb !important;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+.success-msg {
+    background: #0e3a1e;
+    border: 1px solid #2d8a4e;
+    color: #a8f5c2;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+/* ===== CAROUSEL ===== */
+.movies-carousel-section {
+    padding: 40px 0;
+    background: var(--color-surface);
+    border-bottom: 2px solid var(--color-gold-dim);
+    overflow: hidden;
+}
+
+.carousel-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: scroll 30s linear infinite;
+}
+
+.carousel-track:hover {
+    animation-play-state: paused;
+}
+
+.carousel-slide {
+    width: 200px;
+    flex-shrink: 0;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-gold-dim);
+    border-radius: var(--radius);
+    padding: 10px;
+    text-align: center;
+    transition: transform var(--transition);
+}
+
+.carousel-slide:hover {
+    transform: scale(1.05);
+    border-color: var(--color-gold);
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-gold-dim);
+    margin-bottom: 10px;
+}
+
+.carousel-slide .no-poster {
+    width: 100%;
+    height: 280px;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-muted);
+    border: 1px dashed var(--color-gold-dim);
+    margin-bottom: 10px;
+}
+
+.carousel-slide h3 {
+    font-family: var(--font-display);
+    color: var(--color-text);
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 10px)); }
+}
+
+@media (max-width: 1100px) {
+    .hero-spacer { display: none; }
+    .hero-layout-wrapper { flex-direction: column; }
+    .hero-login-aside { justify-content: center; width: 100%; }
+    #class_img img { width: 100%; max-width: 450px; height: auto; }
+}
+
+@media (max-width: 768px) {
+    main { padding: 24px 20px; }
+    header { padding: 0 20px; }
+    form { padding: 20px; }
+    .rooms-grid { grid-template-columns: 1fr; }
+    .bottom-links { flex-direction: column; align-items: flex-start; }
+}
+
+/* ===== BOTÓ FAVORIT (cor) ===== */
+.btn-favorite {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+    padding: 5px 8px;
+    color: var(--color-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color var(--transition), border-color var(--transition), transform var(--transition);
+    vertical-align: middle;
+}
+
+.btn-favorite:hover {
+    color: crimson;
+    border-color: rgba(220, 20, 60, 0.3);
+    transform: scale(1.15);
+}
+
+/* Variant activa: la pel·lícula JA és favorita */
+.btn-favorite.active {
+    color: crimson;
+}
+
+.btn-favorite.active:hover {
+    color: #8b0000;
+    transform: scale(1.15);
+}

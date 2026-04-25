@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="~{layout :: layout(~{::content})}">
+    <div th:fragment="content">
+
+        <h1 style="text-align: center;">Panell d'Administració</h1>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <p style="color: var(--color-muted);">Benvingut al panell de control de Kinnoscopi.</p>
+        </div>
+
+        <div class="actions" style="margin-top: 3rem; display: flex; justify-content: center; gap: 2rem;">
+            <a th:href="@{/cinemes}" class="action-link" style="font-size: 1.2rem; padding: 15px 30px;">Gestionar Cinemes</a>
+            <a th:href="@{/movie}" class="action-link" style="font-size: 1.2rem; padding: 15px 30px;">Gestionar Pel·lícules</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

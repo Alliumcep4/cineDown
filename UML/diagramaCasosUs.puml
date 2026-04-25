@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+
+actor Admin
+actor Gestor
+actor Client
+
+rectangle "Cinema app" {
+    Admin -- (Gestionar Cinemes)
+    Admin -- (Gestionar Sales)
+    Admin -- (Gestionar Seients)
+
+    Gestor -- (Gestionar Screenings)
+    Gestor -- (Gestionar Pel·lícules)
+
+    Client -- (Veure Cartellera i Sessions)
+    Client -- (Seleccionar Seients)
+    Client -- (Gestionar Carret de la Compra)
+    Client -- (Comprar Entrades)
+    Client -- (Gestionar Favorits)
+    Client -- (Iniciar Sessió / Registrar-se)
+}
+
+@enduml

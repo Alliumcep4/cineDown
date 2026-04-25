@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaDAW - Kinnoscopi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div th:replace="~{layout1 :: layout1(~{::content})}">
+        <div th:fragment="content">
+
+            <section class="hero-section">
+                <div class="hero-text">
+                    <h2 id="hero">VIU LA MÀGIA DEL CINEMA</h2>
+                    <p>Les millors estrenes, la millor experiència.</p>
+                </div>
+
+                <div class="hero-layout-wrapper">
+                    <div class="hero-spacer"></div>
+
+                    <div id="class_img">
+                        <img th:src="@{/img/extra.jpg}" alt="Cinema">
+                    </div>
+
+                    <div class="hero-login-aside">
+                        <div sec:authorize="isAnonymous()">
+                            <form th:action="@{/login}" method="post" class="login-card">
+                                <label>Iniciar sessió</label>
+                                <div class="input-container">
+                                    <input type="text" name="username" placeholder="Usuari" required>
+                                    <input type="password" name="password" placeholder="Contrasenya" required>
+                                </div>
+                                <button type="submit">ENTRAR</button>
+
+                                <div style="text-align:center; margin-top:10px;
+                                            font-family: var(--font-display);
+                                            font-size: 0.7rem; color: var(--color-muted);">
+                                    o
+                                </div>
+
+                                <a th:href="@{/register}" style="display:block; text-align:center; margin-top:8px;
+                                          padding: 9px 0;
+                                          border: 1px solid var(--color-gold-dim);
+                                          border-radius: 3px;
+                                          font-family: var(--font-display);
+                                          font-size: 0.8rem;
+                                          letter-spacing: 0.08em;
+                                          color: var(--color-sepia);
+                                          text-decoration: none;
+                                          transition: border-color 0.2s, color 0.2s;">
+                                    CREAR COMPTE
+                                </a>
+                            </form>
+                        </div>
+                        <div sec:authorize="isAuthenticated()" class="login-card" style="text-align: center;">
+                            <h3 style="color: var(--color-gold); font-family: var(--font-display);">Benvingut!</h3>
+                            <p style="color: var(--color-text-soft); font-size: 0.9rem; margin: 15px 0;">Ja tens la sessió iniciada.</p>
+                            
+                            <div sec:authorize="hasRole('CLIENT')">
+                                <a th:href="@{/client/cartelera}" class="action-link" style="display: block;">Veure Cartellera</a>
+                            </div>
+                            <div sec:authorize="hasRole('ADMIN')">
+                                <a th:href="@{/admin}" class="action-link" style="display: block;">Tauler d'Administració</a>
+                            </div>
+                            
+                            <a th:href="@{/logout}" class="btn-secondary" style="display: block; margin-top: 10px;">Tancar Sessió</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="movies-carousel-section">
+                <h2 style="text-align: center; color: var(--color-gold); font-family: var(--font-display); margin-bottom: 20px;">A la Cartellera</h2>
+                <div class="carousel-container">
+                    <div class="carousel-track">
+                        <div th:each="movie : ${movies}" class="carousel-slide">
+                            <img th:if="${movie.imageUrl != null}" th:src="@{/img/} + ${movie.imageUrl}" alt="Caràtula">
+                            <div th:if="${movie.imageUrl == null}" class="no-poster">Sense Pòster</div>
+                            <h3 th:text="${movie.title}"></h3>
+                        </div>
+                        <!-- Duplicamos los elementos para que el scroll sea infinito suave -->
+                        <div th:each="movie : ${movies}" class="carousel-slide" aria-hidden="true">
+                            <img th:if="${movie.imageUrl != null}" th:src="@{/img/} + ${movie.imageUrl}" alt="Caràtula">
+                            <div th:if="${movie.imageUrl == null}" class="no-poster">Sense Pòster</div>
+                            <h3 th:text="${movie.title}"></h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <main>
+                <h1 id="news-title">Notícies</h1>
+                <section id="news-section" class="news-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Titular</th>
+                                <th>Contingut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="noticia : ${llista}">
+                                <td th:text="${noticia.headline}">Titular</td>
+                                <td th:text="${noticia.body}">Contingut</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(llista)}">
+                                <td colspan="2" style="text-align: center;">No hi ha notícies disponibles.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </main>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
