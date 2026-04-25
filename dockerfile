@@ -4,7 +4,8 @@ WORKDIR /app
 
 COPY . .
 
-RUN ./mvnw clean install -DskipTests
+RUN apt-get update && apt-get install -y maven
+RUN mvn clean install -DskipTests
 
 EXPOSE 8080
 
